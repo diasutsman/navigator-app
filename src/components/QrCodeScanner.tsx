@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View, Text } from 'react-native';
-import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera';
+import React from 'react';
+import { StyleSheet, Text } from 'react-native';
+// import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera';
 
 type QrCodeScannerProps = {
     onScan: (data: string) => void;
@@ -11,59 +11,61 @@ type QrCodeScannerProps = {
 };
 
 export const QrCodeScanner: React.FC<QrCodeScannerProps> = ({ onScan, width = '100%', height = '100%', overlayStyle = {}, scanCooldown = 3000 }) => {
-    const device = useCameraDevice('back');
-    const [isScanning, setIsScanning] = useState(true);
-    const cooldownRef = useRef<NodeJS.Timeout | null>(null);
+    // const device = useCameraDevice('back');
+    // const [isScanning, setIsScanning] = useState(true);
+    // const cooldownRef = useRef<NodeJS.Timeout | null>(null);
 
-    useEffect(() => {
-        (async () => {
-            const status = await Camera.requestCameraPermission();
-            if (status !== 'authorized') {
-                console.warn('Camera permission not granted');
-            }
-        })();
+    // // useEffect(() => {
+    // //     (async () => {
+    // //         const status = await Camera.requestCameraPermission();
+    // //         if (status !== 'authorized') {
+    // //             console.warn('Camera permission not granted');
+    // //         }
+    // //     })();
 
-        return () => {
-            if (cooldownRef.current) {
-                clearTimeout(cooldownRef.current);
-            }
-        };
-    }, []);
+    // //     return () => {
+    // //         if (cooldownRef.current) {
+    // //             clearTimeout(cooldownRef.current);
+    // //         }
+    // //     };
+    // // }, []);
 
-    const codeScanner = useCodeScanner({
-        codeTypes: ['qr'],
-        onCodeScanned: (codes) => {
-            if (!isScanning || codes.length === 0) return;
+    // // const codeScanner = useCodeScanner({
+    // //     codeTypes: ['qr'],
+    // //     onCodeScanned: (codes) => {
+    // //         if (!isScanning || codes.length === 0) return;
 
-            const scanned = codes[0];
-            setIsScanning(false);
+    // //         const scanned = codes[0];
+    // //         setIsScanning(false);
 
-            if (typeof onScan === 'function') {
-                onScan(scanned, codes);
-            }
+    // //         if (typeof onScan === 'function') {
+    // //             onScan(scanned, codes);
+    // //         }
 
-            cooldownRef.current = setTimeout(() => {
-                setIsScanning(true);
-            }, scanCooldown);
-        },
-    });
+    // //         cooldownRef.current = setTimeout(() => {
+    // //             setIsScanning(true);
+    // //         }, scanCooldown);
+    // //     },
+    // // });
 
-    if (!device) {
-        return (
-            <View style={[styles.noCamera, { width, height }]}>
-                <Text style={{ color: '#fff' }}>No camera available</Text>
-            </View>
-        );
-    }
+    // if (!device) {
+    //     return (
+    //         <View style={[styles.noCamera, { width, height }]}>
+    //             <Text style={{ color: '#fff' }}>No camera available</Text>
+    //         </View>
+    //     );
+    // }
 
-    return (
-        <View style={{ width, height }}>
-            <Camera style={StyleSheet.absoluteFill} device={device} isActive={true} codeScanner={codeScanner} />
-            <View pointerEvents='none' style={styles.overlayContainer}>
-                <View style={[styles.overlayBox, overlayStyle]} />
-            </View>
-        </View>
-    );
+    // // <Camera style={StyleSheet.absoluteFill} device={device} isActive={true} codeScanner={codeScanner} />;
+    // return (
+    //     <View style={{ width, height }}>
+    //         <View pointerEvents='none' style={styles.overlayContainer}>
+    //             <View style={[styles.overlayBox, overlayStyle]} />
+    //         </View>
+    //     </View>
+    // );
+
+    return <Text>QrCodeScanner</Text>;
 };
 
 const styles = StyleSheet.create({
